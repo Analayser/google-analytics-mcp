@@ -1,25 +1,21 @@
 [project]
 name = "analytics-mcp"
 description = "MCP server for Google Analytics"
-version = "0.1.1"
+version = "0.2.0"
 # Lower bound of 3.10 due to the 'mcp' dependency:
 # https://github.com/modelcontextprotocol/python-sdk/blob/main/pyproject.toml
 requires-python = ">=3.10"
 license = "Apache-2.0"
 readme = "README.md"
 dependencies = [
-    "google-analytics-data==0.19.0",
-    "google-analytics-admin==0.26.0",
+    "google-analytics-data==0.20.0",
+    "google-analytics-admin==0.27.0",
     "google-auth~=2.40",
-    "mcp[cli]>=1.2.0",
-    "httpx>=0.28.1"
+    "mcp>=1.24.0",
+    "google-adk>=1.24.1",
+    "httpx>=0.28.1",
 ]
-keywords = [
-    "google analytics",
-    "analytics",
-    "mcp",
-    "ga4"
-]
+keywords = ["google analytics", "analytics", "mcp", "ga4"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -32,11 +28,11 @@ classifiers = [
     "Operating System :: OS Independent",
     "Topic :: Internet",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
-    "Topic :: Scientific/Engineering :: Information Analysis"
+    "Topic :: Scientific/Engineering :: Information Analysis",
 ]
 authors = [
     { name = "Josh Radcliff", email = "jradcliff@users.noreply.github.com" },
-    { name = "Matt Landers", email = "matt-landers@users.noreply.github.com" }
+    { name = "Matt Landers", email = "matt-landers@users.noreply.github.com" },
 ]
 
 [project.urls]
@@ -50,11 +46,8 @@ analytics-mcp = "analytics_mcp.server:run_server"
 google-analytics-mcp = "analytics_mcp.server:run_server"
 
 [project.optional-dependencies]
-dev = [
-    "black",
-    "nox >=2025.5.1, <2026"
-]
+dev = ["black", "nox >=2026.2.9, <2027"]
 
 [build-system]
-requires = ["setuptools>=69.0.0", "wheel"]
+requires = ["setuptools>=82.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
